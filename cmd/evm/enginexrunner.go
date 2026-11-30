@@ -115,10 +115,11 @@ type engineXGroupKey struct {
 }
 
 var buildXTestCommand = cli.Command{
-	Action:    buildXTestCmd,
-	Name:      "buildxtest",
-	Usage:     "Builds the valid payloads of the given engine-x test fixtures with the block builder and compares them with the fixtures",
-	ArgsUsage: "<path>",
+	Action:       buildXTestCmd,
+	OnUsageError: usageError,
+	Name:         "buildxtest",
+	Usage:        "Builds the valid payloads of the given engine-x test fixtures with the block builder and compares them with the fixtures",
+	ArgsUsage:    "<path>",
 	Description: "Tests share a short-lived Erigon node as in enginextest. Every payload a\n" +
 		"test expects to be valid is first built by the node's block builder,\n" +
 		"through testing_buildBlockV1 on the payload's parent, and compared with\n" +

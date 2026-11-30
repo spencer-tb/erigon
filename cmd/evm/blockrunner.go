@@ -42,10 +42,11 @@ import (
 )
 
 var blockTestCommand = cli.Command{
-	Action:    blockTestCmd,
-	Name:      "blocktest",
-	Usage:     "Executes the given blockchain tests. Paths (files or directories) are given as arguments, or filenames fed via standard input (batch mode).",
-	ArgsUsage: "<path>...",
+	Action:       blockTestCmd,
+	Name:         "blocktest",
+	Usage:        "Executes the given blockchain tests. Paths (files or directories) are given as arguments, or filenames fed via standard input (batch mode).",
+	ArgsUsage:    "<path>...",
+	OnUsageError: usageError,
 	Flags: []cli.Flag{
 		&BALReportFlag,
 		&BALSequentialFlag,
@@ -238,6 +239,12 @@ func anyFailed(results []testResult) bool {
 func exitIncomplete(err error) error {
 	fmt.Fprintf(os.Stderr, "Error: %v\n", err)
 	return cli.Exit("", exitIncompleteRun)
+}
+
+// usageError makes a runner exit with exitIncompleteRun on a usage error, such
+// as a flag it does not take, before any fixture runs.
+func usageError(_ context.Context, _ *cli.Command, err error, _ bool) error {
+	return exitIncomplete(err)
 }
 
 // collectArgFiles returns the fixture files under every path argument that

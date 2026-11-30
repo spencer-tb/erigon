@@ -30,10 +30,11 @@ import (
 )
 
 var engineTestCommand = cli.Command{
-	Action:    engineTestCmd,
-	Name:      "enginetest",
-	Usage:     "Executes the given engine API tests (blockchain_tests_engine fixtures)",
-	ArgsUsage: "<path>...",
+	Action:       engineTestCmd,
+	Name:         "enginetest",
+	Usage:        "Executes the given engine API tests (blockchain_tests_engine fixtures)",
+	ArgsUsage:    "<path>...",
+	OnUsageError: usageError,
 	Flags: []cli.Flag{
 		&BALReportFlag,
 		&BALSequentialFlag,

@@ -29,10 +29,11 @@ import (
 )
 
 var buildTestCommand = cli.Command{
-	Action:    buildTestCmd,
-	Name:      "buildtest",
-	Usage:     "Builds the valid payloads of the given engine API tests (blockchain_tests_engine fixtures) with the block builder and compares them with the fixtures",
-	ArgsUsage: "<path>...",
+	Action:       buildTestCmd,
+	Name:         "buildtest",
+	Usage:        "Builds the valid payloads of the given engine API tests (blockchain_tests_engine fixtures) with the block builder and compares them with the fixtures",
+	ArgsUsage:    "<path>...",
+	OnUsageError: usageError,
 	Flags: []cli.Flag{
 		&JSONOutputFlag,
 		&RunFlag,
