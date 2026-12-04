@@ -138,6 +138,11 @@ func TestRunnersRejectBadArguments(t *testing.T) {
 		{"enginetest no workers", []string{"enginetest", "--workers", "0", engineFixture}, "--workers must be >= 1"},
 		{"enginetest zero syncing timeout", []string{"enginetest", "--syncing-timeout", "0s", engineFixture}, "--syncing-timeout must be positive"},
 		{"enginetest bad run regex", []string{"enginetest", "--run", "(", engineFixture}, "invalid regex --run"},
+		{"blocktest unknown flag", []string{"blocktest", "--no-such-flag", blockFixture}, "no-such-flag"},
+		{"enginetest unknown flag", []string{"enginetest", "--no-such-flag", engineFixture}, "no-such-flag"},
+		{"buildtest unknown flag", []string{"buildtest", "--no-such-flag", engineFixture}, "no-such-flag"},
+		{"buildtest BAL flag", []string{"buildtest", "--bal-sequential", engineFixture}, "bal-sequential"},
+		{"buildxtest unknown flag", []string{"buildxtest", "--no-such-flag", engineFixture}, "no-such-flag"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			tt := cmdtest.NewTestCmd(t, nil)
